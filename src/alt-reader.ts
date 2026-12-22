@@ -61,12 +61,15 @@ export class AltReaderPlugin implements Plugin {
 		}
 	}
 
-	private injectAltReaderMenuItem(window: _ZoteroTypes.MainWindow, menu: Element, _showIcons: boolean) {
+	private injectAltReaderMenuItem(window: _ZoteroTypes.MainWindow, menu: Element, showIcons: boolean) {
 		if (menu.querySelector(`#${this.MENU_ITEM_ID}`)) return;
 
 		const menuitem = window.document.createXULElement('menuitem');
 		menuitem.id = this.MENU_ITEM_ID;
 		menuitem.setAttribute(this.ATTR_LOCATE, 'true');
+		if (showIcons) {
+			menuitem.setAttribute('class', 'menuitem-iconic zotero-menuitem-attachments-pdf');
+		}
 		const currentHandler = Zotero.Prefs.get(this.PREF_PDF_HANDLER) ?? '';
 		menuitem.setAttribute('label', currentHandler === '' ? 'Open in System Viewer' : 'Open in Zotero Reader');
 		menuitem.addEventListener('command', (_event: Event) => void this.openInAlternativeReader());

@@ -4,7 +4,7 @@
 [![Actions](https://img.shields.io/github/actions/workflow/status/huangyxi/zotero-alt-reader/ci.yml?label=Actions&logo=github&branch=main)](https://github.com/huangyxi/zotero-alt-reader/actions/workflows/ci.yml)
 ![GitHub repo size](https://img.shields.io/github/repo-size/huangyxi/zotero-alt-reader)
 
-A lightweight plugin for Zotero 10 that adds a right-click menu to open PDFs in your alternative reader (using the system default if Zotero is your primary reader, and vice versa).
+A lightweight plugin for Zotero 11 that adds a right-click menu to open PDFs in your alternative reader (using the system default if Zotero is your primary reader, and vice versa).
 
 ![Usage](https://github.com/user-attachments/assets/e195dc31-0e71-47a5-9d8f-dab7af0332dc)
 
