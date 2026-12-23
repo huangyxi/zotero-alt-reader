@@ -1,11 +1,8 @@
-import tseslint from '@typescript-eslint/eslint-plugin';
-import tsparser from '@typescript-eslint/parser';
+import { defineConfig } from 'eslint/config';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
+import tseslint from 'typescript-eslint';
 
-/**
- * @type {import('eslint').Linter.Config[]}
- */
-export default [
+export default defineConfig([
 	{
 		ignores: [
 			'node_modules/',
@@ -16,14 +13,8 @@ export default [
 	{
 		files: ['**/*.{ts,tsx}'],
 		languageOptions: {
-			parser: tsparser,
 			parserOptions: {
-				ecmaVersion: 'latest',
-				sourceType: 'module',
-				project: './tsconfig.json',
-				ecmaFeatures: {
-					jsx: true,
-				},
+				projectService: true,
 			},
 			globals: {
 				console: 'readonly',
@@ -35,13 +26,14 @@ export default [
 			},
 		},
 		plugins: {
-			'@typescript-eslint': tseslint,
 			'simple-import-sort': simpleImportSort,
 		},
+		extends: [
+			tseslint.configs.recommendedTypeChecked,
+			// tseslint.configs.strictTypeChecked,
+			// tseslint.configs.stylisticTypeChecked,
+		],
 		rules: {
-			...tseslint.configs['recommended-type-checked'].rules,
-			// ...tseslint.configs['strict-type-checked'].rules,
-			// ...tseslint.configs['stylistic-type-checked'].rules,
 			semi: ['error', 'always'],
 			'no-trailing-spaces': 'error',
 			'comma-dangle': ['error', 'always-multiline'],
@@ -75,4 +67,4 @@ export default [
 			'simple-import-sort/exports': 'error',
 		},
 	},
-];
+]);
