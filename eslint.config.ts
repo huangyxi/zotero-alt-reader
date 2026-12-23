@@ -2,7 +2,7 @@ import { defineConfig } from 'eslint/config';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tseslint from 'typescript-eslint';
 
-export default defineConfig([
+export default defineConfig(
 	{
 		ignores: [
 			'node_modules/',
@@ -67,4 +67,4 @@ export default defineConfig([
 			'simple-import-sort/exports': 'error',
 		},
 	},
-]);
+);
